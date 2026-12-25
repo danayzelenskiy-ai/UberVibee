@@ -15,7 +15,7 @@
     }
     header {
       background: #141414;
-      padding: 1rem 1.5rem;
+      padding: 0.85rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -23,6 +23,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
+    }
+    @media (max-width: 500px) {
+      header { padding: 0.7rem 0.8rem; }
+      .logo svg { width: 110px; height: 26px; }
+      nav { gap: 0.8rem; }
+      .tg-btn { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
     }
     .logo {
       cursor: pointer;
@@ -56,7 +62,22 @@
       border-radius: 8px;
       font-weight: 600;
     }
-    .page { display: none; padding: 2rem 1.2rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .page { display: none; padding: 1.5rem 1rem 3rem; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 500px) {
+      .page { padding: 1rem 0.75rem 2.5rem; }
+      .catalog-title { font-size: 1.4rem; margin-bottom: 1.2rem; }
+      .product-grid { gap: 1rem; grid-template-columns: 1fr 1fr; }
+      .product-card .body { padding: 0.8rem; }
+      .product-card h3 { font-size: 0.95rem; }
+      .product-card .price { font-size: 1.05rem; }
+      .product-card .meta { font-size: 0.75rem; }
+      .info h1 { font-size: 1.25rem; }
+      .price-big { font-size: 1.6rem; }
+      .thumbs img { width: 56px; height: 56px; }
+      .color-btn { font-size: 0.8rem; padding: 0.4rem 0.65rem; }
+      .order-btn { padding: 0.9rem; font-size: 1rem; }
+      .back-btn { margin-bottom: 1rem; }
+    }
     .page.active { display: block; }
     .catalog-title {
       font-size: 1.8rem;
@@ -106,6 +127,9 @@
       .detail { grid-template-columns: 1fr; gap: 1.5rem; }
     }
     .gallery { position: sticky; top: 80px; }
+    @media (max-width: 850px) {
+      .gallery { position: static; }
+    }
     .main-img {
       width: 100%; border-radius: 16px; background: #1a1a1a;
       aspect-ratio: 1; object-fit: cover; border: 1px solid #2a2a2a;
@@ -154,8 +178,13 @@
     }
     .modal.open { display: flex; }
     .modal-box {
-      background: #1a1a1a; border-radius: 16px; padding: 1.8rem;
+      background: #1a1a1a; border-radius: 16px; padding: 1.5rem;
       width: 100%; max-width: 420px; border: 1px solid #333;
+      max-height: 90vh; overflow-y: auto;
+    }
+    @media (max-width: 500px) {
+      .modal { padding: 0.5rem; align-items: flex-end; }
+      .modal-box { border-radius: 16px 16px 0 0; max-width: 100%; }
     }
     .modal-box h2 { margin-bottom: 1.2rem; font-size: 1.3rem; }
     .modal-box label { display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 0.3rem; }
@@ -205,7 +234,7 @@
         <div class="badge" id="badge">Власне виробництво 🇺🇦</div>
         <h1 id="prodTitle"></h1>
         <div class="price-big" id="prodPrice"></div>
-        <div class="price-note"> відправка 1–3 робочих дні</div>
+        <div class="price-note">Дроп-ціна · відправка 1–3 робочих дні</div>
         <div class="section-title">Колір / артикул</div>
         <div class="colors" id="colors"></div>
         <div class="section-title">Розмір</div>
@@ -253,8 +282,8 @@
         id: "fleece",
         title: "Теплий костюм на флісі",
         short: "Зіп-худі + штани",
-        price: 1349,
-        priceText: "1349 ₴",
+        price: 940,
+        priceText: "940 ₴",
         badge: "Власне виробництво 🇺🇦",
         cover: "photo_3_2026-12-25_20-08-21.jpg",
         desc: "<p>Стильні та комфортні чоловічі костюми для щоденного носіння. Базовий крій, теплий начіс.</p><ul><li>Матеріал: турецька тринитка на флісі</li><li>Склад: 80% бавовна / 20% поліестер</li><li>Щільність: ≈ 280–290 г/м²</li><li>Кофта на блискавці + штани</li><li>Можна купити зипер або штани окремо</li></ul>",
@@ -268,8 +297,8 @@
         id: "set",
         title: "Костюм + футболка",
         short: "Зіп-худі + штани + футболка",
-        price: 1399,
-        priceText: "1399 ₴",
+        price: 1199,
+        priceText: "1199 ₴",
         badge: "Власне виробництво 🇺🇦",
         cover: "photo_1_2026-12-25_19-35-41.jpg",
         desc: "<p>Повний комплект: зіп-худі, штани та футболка.</p><ul><li>Костюм: тринитка на флісі (Туреччина) 80/20</li><li>Футболка: стрейч-кулір 90% бавовна / 10% поліестер</li><li>Вишивка логотипу</li></ul>",
@@ -286,8 +315,8 @@
         id: "mixset",
         title: "Костюм мікс + футболка",
         short: "Зіп + штани різних кольорів + футболка",
-        price: 1399,
-        priceText: "1399 ₴",
+        price: 1199,
+        priceText: "1199 ₴",
         badge: "Власне виробництво 🇺🇦",
         cover: "photo_1_2026-12-25_20-25-00.jpg",
         desc: "<p>Стильний комплект: зіп-худі, спортивні штани та футболка з принтом.</p><ul><li>Костюм: тринитка на флісі (Туреччина) 80/20</li><li>Футболка: стрейч-кулір 90/10</li><li>Перший колір — зіпер, другий — штани</li><li>Розміри: S–XXL</li></ul>",
@@ -304,8 +333,8 @@
         id: "hoodie",
         title: "Зіп-худі з логотипом",
         short: "Nike / Jordan · утеплене",
-        price: 749,
-        priceText: "749 ₴",
+        price: 590,
+        priceText: "590 ₴",
         badge: "Власне виробництво 🇺🇦",
         cover: "photo_3_2026-12-25_20-15-47.jpg",
         desc: "<p>Базове утеплене зіп-худі. Універсальна модель для повсякденного носіння.</p><ul><li>Тканина: тринитка на флісі (Туреччина)</li><li>Склад: 80% бавовна / 20% поліестер</li><li>Застібка на блискавці, капюшон, кишені</li><li>Базовий крій</li><li>Розміри: S–XXL</li></ul>",
@@ -322,8 +351,8 @@
         id: "pants",
         title: "Спортивні штани",
         short: "База · на флісі",
-        price: 649,
-        priceText: "649 ₴",
+        price: 490,
+        priceText: "490 ₴",
         badge: "Власне виробництво 🇺🇦",
         cover: "photo_9_2026-12-25_20-15-47.jpg",
         desc: "<p>Теплі базові штани на флісі. Універсальна модель для повсякденного носіння.</p><ul><li>Тканина: тринитка на флісі (Туреччина)</li><li>Склад: 80% бавовна / 20% поліестер</li><li>Пояс на резинці зі шнурком</li><li>Бічні кишені, манжети знизу</li><li>Без логотипів</li><li>Розміри: S–XXL</li></ul>",
